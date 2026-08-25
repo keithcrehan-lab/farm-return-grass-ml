@@ -1,0 +1,62 @@
+dataset_id: montado_v6
+source_file_candidates: ["Sentinel-2.csv", "Sentinel_2.csv"]
+role: source_auxiliary
+canonical_remote_sensing: false
+
+identity_columns_expected: [Date, Lat, Long]
+
+header_policy:
+  preserve_exact_raw_headers: true
+  band_matching: "match stable prefix before wavelength annotation; never discard the original full source header"
+
+surface_reflectance:
+  acquisition_date_aliases: ["Sentinel-2_SR", "Sentinel_2_SR"]
+  band_prefixes:
+    - S2_SR_B1
+    - S2_SR_B2
+    - S2_SR_B3
+    - S2_SR_B4
+    - S2_SR_B5
+    - S2_SR_B6
+    - S2_SR_B7
+    - S2_SR_B8
+    - S2_SR_B8A
+    - S2_SR_B9
+    - S2_SR_B11
+    - S2_SR_B12
+
+top_of_atmosphere:
+  acquisition_date_aliases: ["Sentinel-2_TOA", "Sentinel_2_TOA"]
+  band_prefixes:
+    - S2_TOA_B1
+    - S2_TOA_B2
+    - S2_TOA_B3
+    - S2_TOA_B4
+    - S2_TOA_B5
+    - S2_TOA_B6
+    - S2_TOA_B7
+    - S2_TOA_B8
+    - S2_TOA_B8A
+    - S2_TOA_B9
+    - S2_TOA_B10
+    - S2_TOA_B11
+    - S2_TOA_B12
+
+required_derived_audit_fields:
+  - signed_offset_days
+  - absolute_offset_days
+  - future_observation_flag
+  - within_2_days_flag
+  - within_5_days_flag
+  - within_10_days_flag
+  - within_14_days_flag
+  - within_30_days_flag
+  - within_60_days_flag
+
+source_method_notes:
+  - "Initial S2/L8 search: cloud cover <1% and 14-day temporal window."
+  - "Then source progressively relaxes cloud filtering to 1%, 5%, 10%, 20%, 50%, then no cloud filter."
+  - "If no result, source expands temporal window to 30 and 60 days and repeats."
+  - "Nearest valid image is selected; adjacent pixel values are averaged."
+  - "Directionality of the source time window must be verified from downloaded code/data; quantify future images instead of assuming none."
+  - "Do not use source Sentinel features as the final canonical remote-sensing pipeline."

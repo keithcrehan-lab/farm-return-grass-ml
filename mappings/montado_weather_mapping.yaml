@@ -1,0 +1,34 @@
+dataset_id: montado_v6
+source_file: Weather_data.csv
+role: source_auxiliary
+canonical_weather: false
+actual_source_records: 704
+actual_missing_cells: 0
+
+identity_columns:
+  - Date
+  - Lat
+  - Long
+
+feature_columns:
+  "TEMP_MAX (ºC)": {canonical_staging_name: source_temp_max_c, unit: "degC", preserve_raw_header: true}
+  "TEMP_MIN (ºC)": {canonical_staging_name: source_temp_min_c, unit: "degC", preserve_raw_header: true}
+  "RAD_SOL (MJ/m²)": {canonical_staging_name: source_shortwave_radiation_sum_mj_m2, unit: "MJ/m2", preserve_raw_header: true}
+  "RAIN (mm)": {canonical_staging_name: source_rain_mm, unit: "mm", preserve_raw_header: true}
+  "WIND_SPD (km/h)": {canonical_staging_name: source_wind_speed_kmh, unit: "km/h", preserve_raw_header: true}
+  "EVAPOT (mm)": {canonical_staging_name: source_evapotranspiration_mm, unit: "mm", preserve_raw_header: true}
+  "PRES_ATM (hPa)": {canonical_staging_name: source_pressure_hpa, unit: "hPa", preserve_raw_header: true}
+  "HUM_REL (%)": {canonical_staging_name: source_relative_humidity_pct, unit: "%", preserve_raw_header: true}
+
+source_code_findings:
+  open_meteo_archive_endpoint: "archive-api.open-meteo.com/v1/era5"
+  radiation_variable: "shortwave_radiation_sum"
+  rainfall_variable_used: "rain_sum"
+  wind_variable_used: "windspeed_10m_max"
+  evapotranspiration_variable_used: "et0_fao_evapotranspiration"
+  humidity_and_pressure: "hourly relativehumidity_2m and pressure_msl averaged by helper logic"
+
+notes:
+  - "Do not engineer lagged weather in Phase 1."
+  - "Do not call this Farm Return canonical weather."
+  - "Actual CSV header establishes radiation as MJ/m²; preserve source semantics even though publisher prose elsewhere says J/M2."

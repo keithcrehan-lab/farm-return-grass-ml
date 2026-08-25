@@ -1,0 +1,46 @@
+# Raw / derived scientific data — never committed
+data/raw/
+data/processed/
+data/interim/
+
+# Source archives are quarantined and gitignored, except the doc that
+# records their expected identity/checksum.
+incoming/*
+!incoming/SOURCE_README.md
+
+# Model artefacts
+models/
+*.pkl
+*.joblib
+*.onnx
+
+# Reports are generated artefacts, not source; regenerate via the pipeline.
+reports/
+
+# Caches
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+__pycache__/
+*.pyc
+.coverage
+htmlcov/
+
+# Credentials / secrets
+.env
+.env.*
+*.pem
+*.key
+secrets/
+
+# Python packaging / environments
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+
+# Editor/OS
+.DS_Store
+.idea/
+.vscode/

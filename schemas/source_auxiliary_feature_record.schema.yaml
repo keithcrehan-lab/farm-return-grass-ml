@@ -1,0 +1,17 @@
+schema: source_auxiliary_feature_record_v0_1
+
+fields:
+  measurement_event_id: {type: string, required: true}
+  source_dataset_id: {type: string, required: true}
+  feature_family: {type: string, required: true, allowed: [weather, sentinel2, sentinel3, landsat8, modis]}
+  feature_origin: {type: string, required: true, value: "source_auxiliary"}
+  canonical_feature: {type: boolean, required: true, value: false}
+  source_file: {type: string, required: true}
+  observation_date: {type: date, required: false}
+  measurement_date: {type: date, required: true}
+  signed_offset_days: {type: integer, required: false}
+  future_observation_flag: {type: boolean, required: false}
+  stale_observation_flag: {type: boolean, required: false}
+  source_preprocessing_notes: {type: string, required: false}
+  feature_payload_json: {type: json, required: true}
+  source_row_checksum: {type: string, required: true}

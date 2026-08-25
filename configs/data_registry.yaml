@@ -1,0 +1,78 @@
+datasets:
+  montado_v6:
+    source_title_exact: "MontadoDB: A Comprehensive Dataset of Pasture Parameters in the Sourthern Region of Portugal"
+    display_title: "MontadoDB: A Comprehensive Dataset of Pasture Parameters in the Southern Region of Portugal"
+    doi: "10.17632/f9n9s3p99t.6"
+    repository: "Mendeley Data"
+    version: 6
+    published_date: "2025-06-11"
+    article:
+      doi: "10.1016/j.dib.2025.112029"
+      licence: "CC-BY-NC-4.0"
+    rights:
+      dataset_licence: "CC-BY-4.0"
+      rights_class: "commercial_compatible_subject_to_legal_review"
+      legal_review_required_before_production: true
+    role: "phase_1_primary"
+    expected_rows_reported: 705
+    actual_uploaded_data_records: 704
+    locations_count_reported: 8
+    logical_source_files:
+      experimental: ["Experimental_data.csv"]
+      weather: ["Weather_data.csv"]
+      sentinel2: ["Sentinel-2.csv", "Sentinel_2.csv"]
+      sentinel3: ["Sentinel-3.csv", "Sentinel_3.csv"]
+      landsat8: ["Landsat-8.csv", "Landsat_8.csv"]
+      modis: ["Modis.csv"]
+      complete: ["Complete_data.csv"]
+      satellite_info: ["Satellite_info.json"]
+    scripts:
+      - multispectral_api.py
+      - weather_api.py
+      - build_dataset.ipynb
+
+  north_wyke_rpm:
+    title: "Long-term monitoring of pasture dry matter production across fields with different pasture types, as assessed by rising plate meter"
+    primary_dataset_doi: "10.23637/ihvddnpp"
+    repository_item_doi: "10.23637/rothamsted.99077"
+    repository: "Rothamsted Research"
+    rights:
+      dataset_licence: "CC-BY-4.0"
+      rights_class: "commercial_compatible_subject_to_legal_review"
+    role: "future_registered"
+    ingest_now: false
+
+  brazil_312_v5:
+    title: "A Dataset for Pasture Parameter Estimation based on Satellite Remote Sensing and Weather Variables"
+    doi: "10.17632/8tjgtkktky.5"
+    repository: "Mendeley Data"
+    version: 5
+    expected_rows_reported: 312
+    rights:
+      dataset_licence: "CC-BY-4.0"
+      rights_class: "commercial_compatible_subject_to_legal_review"
+    role: "future_registered"
+    ingest_now: false
+
+  vistamilk_irish_grass_clover:
+    title: "Irish Grass Clover Dataset (VistaMilk)"
+    doi: "10.5281/zenodo.14191859"
+    repository: "Zenodo"
+    rights:
+      dataset_licence: "CC-BY-NC-SA-4.0"
+      rights_class: "research_restricted_permission_required_for_this_commercially_oriented_project"
+    role: "future_registered_only"
+    ingest_now: false
+
+  teagasc_ayaf_grass_yield_datasets:
+    title: "Three identified Teagasc AYAF grass-yield datasets"
+    repository: "Teagasc Open Data Platform"
+    members:
+      - "AYAF Grassland"
+      - "AYAF PGSH Plot Trial"
+      - "AYAF Reseed Methods Plot Trial"
+    rights:
+      dataset_licence: "CC-BY-NC"
+      rights_class: "research_restricted_permission_required_for_this_commercially_oriented_project"
+    role: "future_registered_only"
+    ingest_now: false

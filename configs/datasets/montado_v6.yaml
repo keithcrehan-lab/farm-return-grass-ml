@@ -1,0 +1,162 @@
+dataset_id: montado_v6
+source:
+  doi: "10.17632/f9n9s3p99t.6"
+  version: 6
+  authoritative_target_file: "Experimental_data.csv"
+
+  publication_metadata:
+    samples_reported: 705
+    component_rows_reported: 705
+
+  actual_uploaded_package:
+    zip_sha256: "f445c3abb31f3375853be5cadcc73768b63aa5fec1082dbb3d73bcfbbfa8d69f"
+    csv_data_records_each: 704
+    csv_physical_text_lines_each_including_header: 705
+    discrepancy_status: "published_705_vs_actual_704_data_records_requires_documentation"
+    dataset_files:
+      - Experimental_data.csv
+      - Weather_data.csv
+      - Sentinel-2.csv
+      - Sentinel-3.csv
+      - Landsat-8.csv
+      - Modis.csv
+      - Complete_data.csv
+      - satellites_info.json
+    script_files:
+      - multispectral_api.py
+      - weather_api.py
+      - build_dataset.ipynb
+
+biology:
+  published_paddock_codes: [AZI, CUB, GRO, MIT, MUR, PAD, QF, TAP]
+  actual_sample_identifier_count: 92
+  actual_sample_identifier_examples: [AZI1, CUB1, GRO1, MITA1, MITB1, MUR1, PAD1, QFA1, QFB1, TAP1]
+  sample_policy: "preserve exact Sample string; derive paddock grouping only through an explicit documented mapping"
+  actual_unique_coordinates: 92
+  actual_duplicate_date_lat_long_records: 0
+  actual_duplicate_full_rows: 0
+  measurement_year_counts:
+    2019: 232
+    2020: 295
+    2021: 177
+  actual_unique_measurement_dates: 59
+  actual_date_range: ["2019-01-09", "2021-05-18"]
+  actual_doy_mismatches: 0
+  vegetative_cycle_policy: "do_not_set_equal_to_calendar_year"
+
+  sampling:
+    biological_unit: "composite_pasture_sample"
+    subsamples_per_composite: 5
+    quadrat_length_m: 0.5
+    quadrat_width_m: 0.5
+    nominal_subsample_area_m2: 0.25
+    nominal_sum_quadrat_area_m2: 1.25
+    total_area_caveat: "sum of five quadrat areas; do not assume contiguous footprint"
+    cutting_tool: "electric_shears"
+    tree_free_sampling: true
+    cut_height_cm: null
+    cut_height_status: "not_established_in_verified_montado_source"
+    drying_temperature_c: 65
+    drying_duration_hours: 72
+    drying_status: "reported_by_2025_data_article"
+    laboratory_standard: "AOAC-based methods reported by source"
+
+  target:
+    canonical_name: "dm_kg_ha"
+    source_column_exact: "Kg MS/ha"
+    intended_irish_target_equivalent: false
+    actual_missing_values: 0
+    actual_min_kg_ha: 103.3
+    actual_median_kg_ha: 1400.0
+    actual_mean_kg_ha: 1851.4602272727273
+    actual_p95_kg_ha: 4828.05
+    actual_max_kg_ha: 13000.0
+
+source_protocol_discrepancies:
+  companion_2024_total_samples_reported: 656
+  montado_v6_samples_reported: 705
+  actual_v6_data_records: 704
+  action: "reconcile_or_document_without_assumption"
+
+source_auxiliary_policy:
+  weather:
+    actual_file: "Weather_data.csv"
+    role: "source_auxiliary"
+    canonical: false
+    actual_rows: 704
+    actual_missing_cells: 0
+    actual_columns:
+      - "Date"
+      - "Lat"
+      - "Long"
+      - "TEMP_MAX (ºC)"
+      - "TEMP_MIN (ºC)"
+      - "RAD_SOL (MJ/m²)"
+      - "RAIN (mm)"
+      - "WIND_SPD (km/h)"
+      - "EVAPOT (mm)"
+      - "PRES_ATM (hPa)"
+      - "HUM_REL (%)"
+    source_code_provider: "Open-Meteo archive ERA5 endpoint with fallback/support code involving OpenWeather"
+    radiation_semantics: "Open-Meteo shortwave_radiation_sum; actual CSV header is MJ/m²"
+
+  sentinel2:
+    actual_file: "Sentinel-2.csv"
+    role: "source_auxiliary"
+    canonical: false
+    actual_rows: 704
+    actual_missing_cells: 0
+    sr_acquisition_column: "Sentinel-2_SR"
+    toa_acquisition_column: "Sentinel-2_TOA"
+    actual_sr_offset_range_days: [-7, 6]
+    actual_toa_offset_range_days: [-7, 6]
+    actual_sr_future_records: 342
+    actual_toa_future_records: 295
+    actual_sr_same_day_records: 58
+    actual_toa_same_day_records: 66
+
+  sentinel3:
+    actual_file: "Sentinel-3.csv"
+    role: "source_auxiliary"
+    canonical: false
+    actual_rows: 704
+    actual_missing_cells: 0
+
+  landsat8:
+    actual_file: "Landsat-8.csv"
+    role: "source_auxiliary"
+    canonical: false
+    actual_rows: 704
+    actual_missing_cells: 8
+
+  modis:
+    actual_file: "Modis.csv"
+    role: "source_auxiliary"
+    canonical: false
+    actual_rows: 704
+    actual_missing_cells: 0
+
+source_satellite_method:
+  source_code_verified: true
+  cloud_thresholds_pct: [1, 5, 10, 20, 50]
+  final_step_remove_cloud_filter: true
+  symmetric_half_windows_days: [7, 15, 30]
+  corresponding_total_spans_days: [14, 30, 60]
+  target_date_difference_uses_absolute_value: true
+  nearest_valid_image_selected: true
+  pixel_method:
+    resampling: "bicubic"
+    neighbor_method: "3x3 focal mean transformed to average of eight neighbouring pixels"
+    crs: "EPSG:4258"
+  caution: "Source values are useful auxiliary evidence only; canonical Farm Return remote sensing must later be rebuilt consistently."
+
+qa:
+  latitude_range_hard: [-90, 90]
+  longitude_range_hard: [-180, 180]
+  expected_region_soft:
+    latitude: [35, 43]
+    longitude: [-11, -5]
+  numeric_nonnegative: ["Kg MS/ha", "Kg MV/ha"]
+  percent_soft_range: ["PMC (%)", "PB (g/100g)", "NDF (g/100g)"]
+  future_satellite_image_flag: true
+  stale_image_days_thresholds: [5, 10, 14, 30, 60]

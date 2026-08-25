@@ -1,0 +1,12 @@
+artefact,phase,purpose
+measurement_events/montado_v6.parquet,1,canonical source biological measurement events
+source_auxiliary/weather_montado_v6.parquet,1,"source-provided weather, non-canonical"
+source_auxiliary/sentinel2_montado_v6.parquet,1,"source-provided Sentinel-2, non-canonical"
+reports/montado_v6/dataset_card.md,1,scientific summary and caveats
+reports/montado_v6/source_protocol_reconciliation.md,1,"656-vs-705 and 8-vs-10/12 audit"
+reports/montado_v6/complete_data_reconciliation.csv,1,component-versus-complete merge audit
+reports/montado_v6/lineage.json,1,source-to-canonical provenance plus run metadata
+reports/montado_v6/phase_1_gate.md,1,formal PASS/FAIL
+
+"architecture/SCIENTIFIC_ARCHITECTURE.md","0","scientific system and state-estimation design boundary"
+"integration/FARM_RETURN_BOUNDARY.md","0","future API/UI boundary; no UI implementation"

@@ -1,0 +1,254 @@
+schema: measurement_event_v0_3
+primary_key: measurement_event_id
+notes:
+- Required means the field must exist in the schema; nullable is specified separately.
+- Canonical event rows preserve source biological events even when a measured value
+  is missing or invalid.
+- Product target profiles are separate from source measurement semantics; source DM
+  is never silently relabelled as 4 cm available grazing DM.
+fields:
+  measurement_event_id:
+    type: string
+    required: true
+    nullable: false
+  source_dataset_id:
+    type: string
+    required: true
+    nullable: false
+  source_dataset_version:
+    type: string
+    required: true
+    nullable: false
+  source_filename:
+    type: string
+    required: true
+    nullable: false
+  source_record_locator:
+    type: string
+    required: true
+    nullable: false
+  source_row_checksum:
+    type: string
+    required: true
+    nullable: false
+  source_pasture_code:
+    type: string
+    required: true
+    nullable: true
+  source_doi:
+    type: string
+    required: true
+    nullable: false
+  source_dataset_licence:
+    type: string
+    required: true
+    nullable: false
+  rights_class:
+    type: string
+    required: true
+    nullable: false
+  country_code:
+    type: string
+    required: true
+    nullable: true
+  site_id:
+    type: string
+    required: true
+    nullable: true
+  field_id:
+    type: string
+    required: true
+    nullable: true
+  plot_id:
+    type: string
+    required: true
+    nullable: true
+  latitude:
+    type: float
+    required: true
+    nullable: true
+  longitude:
+    type: float
+    required: true
+    nullable: true
+  crs:
+    type: string
+    required: true
+    nullable: false
+    default: EPSG:4326
+  geometry_wkt:
+    type: string
+    required: true
+    nullable: true
+  spatial_support_type:
+    type: string
+    required: true
+    nullable: false
+  nominal_subsample_area_m2:
+    type: float
+    required: true
+    nullable: true
+  nominal_sum_quadrat_area_m2:
+    type: float
+    required: true
+    nullable: true
+  subsamples_per_composite:
+    type: integer
+    required: true
+    nullable: true
+  spatial_quality_grade:
+    type: string
+    required: true
+    nullable: false
+  spatial_quality_reason:
+    type: string
+    required: true
+    nullable: false
+  measurement_date:
+    type: date
+    required: true
+    nullable: true
+  measurement_datetime:
+    type: datetime
+    required: true
+    nullable: true
+  measurement_year:
+    type: integer
+    required: true
+    nullable: true
+  source_doy:
+    type: integer
+    required: true
+    nullable: true
+  calculated_doy:
+    type: integer
+    required: true
+    nullable: true
+  doy_match_flag:
+    type: boolean
+    required: true
+    nullable: true
+  source_vegetative_cycle_label:
+    type: string
+    required: true
+    nullable: true
+  cycle_assignment_status:
+    type: string
+    required: true
+    nullable: false
+  dm_kg_ha:
+    type: float
+    required: true
+    nullable: true
+  fresh_matter_kg_ha:
+    type: float
+    required: true
+    nullable: true
+  pasture_moisture_pct:
+    type: float
+    required: true
+    nullable: true
+  crude_protein_g_per_100g_dm:
+    type: float
+    required: true
+    nullable: true
+  ndf_g_per_100g_dm:
+    type: float
+    required: true
+    nullable: true
+  target_observed_flag:
+    type: boolean
+    required: true
+    nullable: false
+  target_definition:
+    type: string
+    required: true
+    nullable: false
+  reference_plane_cm:
+    type: float
+    required: true
+    nullable: true
+  reference_plane_status:
+    type: string
+    required: true
+    nullable: false
+  biomass_component_scope:
+    type: string
+    required: true
+    nullable: false
+  management_context:
+    type: string
+    required: true
+    nullable: false
+  product_target_profile_compatibility:
+    type: string
+    required: true
+    nullable: false
+  product_target_profile_id:
+    type: string
+    required: true
+    nullable: true
+  measurement_method:
+    type: string
+    required: true
+    nullable: false
+  sampling_design:
+    type: string
+    required: true
+    nullable: false
+  cutting_tool:
+    type: string
+    required: true
+    nullable: true
+  quadrat_length_m:
+    type: float
+    required: true
+    nullable: true
+  quadrat_width_m:
+    type: float
+    required: true
+    nullable: true
+  cut_height_cm:
+    type: float
+    required: true
+    nullable: true
+  cut_height_status:
+    type: string
+    required: true
+    nullable: false
+  drying_temperature_c:
+    type: float
+    required: true
+    nullable: true
+  drying_duration_hours:
+    type: float
+    required: true
+    nullable: true
+  laboratory_standard:
+    type: string
+    required: true
+    nullable: true
+  tree_free_sampling:
+    type: boolean
+    required: true
+    nullable: true
+  biological_quality_grade:
+    type: string
+    required: true
+    nullable: false
+  biological_quality_reason:
+    type: string
+    required: true
+    nullable: false
+  overall_event_status:
+    type: string
+    required: true
+    nullable: false
+  quality_flags:
+    type: array[string]
+    required: true
+    nullable: false
+  pipeline_schema_version:
+    type: string
+    required: true
+    nullable: false

@@ -1,0 +1,16 @@
+scope,dataset,doi_or_record,repository,licence,logical_resource,documented_filename_aliases,role,status
+phase1_required,MontadoDB v6,10.17632/f9n9s3p99t.6,Mendeley Data,CC BY 4.0,experimental,Experimental_data.csv,authoritative source biological/lab values,required
+phase1_required,MontadoDB v6,10.17632/f9n9s3p99t.6,Mendeley Data,CC BY 4.0,weather,Weather_data.csv,source auxiliary weather,required
+phase1_required,MontadoDB v6,10.17632/f9n9s3p99t.6,Mendeley Data,CC BY 4.0,sentinel2,Sentinel-2.csv|Sentinel_2.csv,source auxiliary Sentinel-2,required
+phase1_required,MontadoDB v6,10.17632/f9n9s3p99t.6,Mendeley Data,CC BY 4.0,sentinel3,Sentinel-3.csv|Sentinel_3.csv,source auxiliary Sentinel-3,required
+phase1_required,MontadoDB v6,10.17632/f9n9s3p99t.6,Mendeley Data,CC BY 4.0,landsat8,Landsat-8.csv|Landsat_8.csv,source auxiliary Landsat-8,required
+phase1_required,MontadoDB v6,10.17632/f9n9s3p99t.6,Mendeley Data,CC BY 4.0,modis,Modis.csv,source auxiliary MODIS,required
+phase1_required,MontadoDB v6,10.17632/f9n9s3p99t.6,Mendeley Data,CC BY 4.0,complete,Complete_data.csv,source convenience merge; audit only,required
+phase1_required,MontadoDB v6,10.17632/f9n9s3p99t.6,Mendeley Data,CC BY 4.0,satellite_info,Satellite_info.json,source extraction metadata,required
+phase1_required,MontadoDB v6,10.17632/f9n9s3p99t.6,Mendeley Data,CC BY 4.0,multispectral_code,multispectral_api.py,source reference code,required
+phase1_required,MontadoDB v6,10.17632/f9n9s3p99t.6,Mendeley Data,CC BY 4.0,weather_code,weather_api.py,source reference code,required
+phase1_required,MontadoDB v6,10.17632/f9n9s3p99t.6,Mendeley Data,CC BY 4.0,build_notebook,build_dataset.ipynb,source reference notebook,required
+future,North Wyke RPM,10.23637/ihvddnpp|10.23637/rothamsted.99077,Rothamsted Research,CC BY 4.0,dataset,Summary_data.csv + yearly individual CSVs,future temperate pasture data,registered_only
+future,Brazil 312 v5,10.17632/8tjgtkktky.5,Mendeley Data,CC BY 4.0,dataset,Complete_DataSet.csv and source files,future domain-transfer data,registered_only
+future_restricted,VistaMilk Irish Grass Clover,10.5281/zenodo.14191859,Zenodo,CC BY-NC-SA 4.0,dataset,dataset subsets,permission/legal clearance required before project use,registered_only
+future_restricted,Teagasc AYAF grass-yield datasets,various,Teagasc Open Data,CC-BY-NC,dataset,three specifically identified yield datasets,permission/legal clearance required before project use,registered_only

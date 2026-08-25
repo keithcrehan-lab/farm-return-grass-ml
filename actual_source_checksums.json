@@ -1,0 +1,16 @@
+{
+  "source_zip_sha256": "f445c3abb31f3375853be5cadcc73768b63aa5fec1082dbb3d73bcfbbfa8d69f",
+  "files": {
+    "Modis.csv": "9aa5840b3ac1cf005c303826200f2d67a1ec691af0e750e76bc1f69f7b3305fe",
+    "satellites_info.json": "b057dbb9bf9546878978c6fbb54a827101ecc7311a40029a19074006e85cccb1",
+    "Sentinel-3.csv": "c2229f6dc848d6813488faecb1ae66aee6ef8a1bc7934c09f5299685e626a386",
+    "Experimental_data.csv": "3eb37aa9df8477c12b62fa3b5150f02dd3c36d8cb3a7e692b95031afa5a71366",
+    "Weather_data.csv": "42213e0173284ea7b6a3e8c678c0c1caa2b882ea9e6a4773ee4ea1271dbbd369",
+    "Landsat-8.csv": "4af2b2079787ce476d35c55a1ebc866811b48aa34c70d76d99f7476448cfead4",
+    "Sentinel-2.csv": "f8e8792c12a115ffc47e4569b741f3e1ee8f1ae50295a980106258c7eb39bea3",
+    "Complete_data.csv": "5c947a2071b03149e7b84f161b86daa33fccd92c73fa95d265c0079ab583297a",
+    "multispectral_api.py": "6a21649038f6af6d440cbab59a1f85af68014b165f44b7c3916c4c8505d979b8",
+    "weather_api.py": "cbc5d03859b4ea3b2553882110d3013c4f8902d3e58b4963bee40196ad9570ad",
+    "build_dataset.ipynb": "d4b916a6675ab583a24304091d75ce4f819e99283cf8c6e62db089cbbad9b309"
+  }
+}

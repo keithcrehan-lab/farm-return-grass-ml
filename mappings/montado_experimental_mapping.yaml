@@ -1,0 +1,58 @@
+dataset_id: montado_v6
+source_file: Experimental_data.csv
+authoritative: true
+actual_source_records: 704
+published_samples_reported: 705
+column_map:
+  Date: measurement_date
+  DOY: doy
+  Sample: source_sample_code
+  Lat: latitude
+  Long: longitude
+  PMC (%): pasture_moisture_pct
+  PB (g/100g): crude_protein_g_per_100g_dm
+  NDF (g/100g): ndf_g_per_100g_dm
+  Kg MS/ha: dm_kg_ha
+  Kg MV/ha: fresh_matter_kg_ha
+preserve_but_do_not_map_to_physical_target:
+- PB (g/100g)_BoxCox
+- PMC (%)_BoxCox
+- NDF (g/100g)_BoxCox
+- Kg MS/ha_BoxCox
+- Kg MV/ha_BoxCox
+constants:
+  source_dataset_version: '6'
+  source_doi: 10.17632/f9n9s3p99t.6
+  source_licence: CC-BY-4.0
+  rights_class: commercial_compatible_subject_to_legal_review
+  crs: EPSG:4326
+  spatial_support_type: composite_of_five_quadrat_subsamples
+  nominal_subsample_area_m2: 0.25
+  subsamples_per_composite: 5
+  measurement_method: cut_composite_lab_analysis
+  sampling_design: five_subsamples_per_composite
+  cutting_tool: electric_shears
+  quadrat_length_m: 0.5
+  quadrat_width_m: 0.5
+  cut_height_cm: null
+  cut_height_status: not_established_in_verified_montado_source
+  drying_temperature_c: 65
+  drying_duration_hours: 72
+  tree_free_sampling: true
+  target_definition: source_reported_dry_matter_kg_per_ha
+  reference_plane_cm: null
+  reference_plane_status: not_established_in_verified_montado_source
+  biomass_component_scope: unknown
+  management_context: unknown
+  product_target_profile_compatibility: not_established
+  product_target_profile_id: null
+derived:
+  measurement_year: year(measurement_date)
+  vegetative_cycle: null
+  measurement_event_id: uuid5(namespace, source_dataset_id|version|source_row_id)
+notes:
+- Preserve Sample exactly. There are 92 observed Sample identifiers and 92 unique
+  GPS coordinates.
+- Do not reduce Sample to one of eight paddock codes without an explicit documented
+  mapping.
+- The actual v6 file has 704 data records, despite publisher text reporting 705 samples.
